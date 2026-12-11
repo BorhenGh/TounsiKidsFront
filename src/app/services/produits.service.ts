@@ -1,45 +1,34 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AuthService } from '../auth.service';
 import { Observable } from 'rxjs';
 import { Produits } from '../models/Prduits';
+
+/** Calls ProductController (TounsiKidsBack): /api/v1/product/All, /{id}, /create, JSON body. */
 @Injectable({
   providedIn: 'root'
 })
 export class ProduitsService {
-
   private apiRoot = 'http://localhost:8080/api/v1/product/';
 
-  constructor(private http: HttpClient, private authService: AuthService) {}
-  
+  constructor(private http: HttpClient) {}
+
   getAllProduits(): Observable<Produits[]> {
-    return this.http.get<Produits[]>(`${this.apiRoot}all`);
+    return this.http.get<Produits[]>(`${this.apiRoot}All`);
   }
 
   getProduitsById(id: number): Observable<Produits> {
-    return this.http.get<Produits>(`${this.apiRoot}/${id}`);
+    return this.http.get<Produits>(`${this.apiRoot}${id}`);
   }
 
-  createProduits(Produits: Produits, imageFile: File): Observable<Produits> {
-    const formData: FormData = new FormData();
-    formData.append('Produits', JSON.stringify(Produits));
-    formData.append('image', imageFile);
-
-    return this.http.post<Produits>(`${this.apiRoot}/create`, formData);
+  createProduits(produit: Partial<Produits>): Observable<Produits> {
+    return this.http.post<Produits>(`${this.apiRoot}create`, produit);
   }
 
-  updateProduits(id: number, Produits: Produits, imageFile?: File): Observable<Produits> {
-    const formData: FormData = new FormData();
-    formData.append('Produits', JSON.stringify(Produits));
-    if (imageFile) {
-      formData.append('image', imageFile);
-    }
-
-    return this.http.put<Produits>(`${this.apiRoot}/${id}`, formData);
+  updateProduits(id: number, produit: Partial<Produits>): Observable<Produits> {
+    return this.http.put<Produits>(`${this.apiRoot}${id}`, produit);
   }
 
   deleteProduits(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiRoot}/${id}`);
+    return this.http.delete<void>(`${this.apiRoot}${id}`);
   }
-
 }

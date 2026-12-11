@@ -7,6 +7,7 @@ import { LoginRequest } from 'src/app/models/login-request';
 import { RegisterRequest } from 'src/app/models/register-request';
 import { Role } from 'src/app/models/role';
 import { User } from 'src/app/models/user';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -25,7 +26,8 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
   }
-  loginRequest: LoginRequest = { email: '', password: '' };
+  readonly demo = environment.demo;
+  loginRequest: LoginRequest = environment.demo ? { email: 'admin@tounsikids.tn', password: 'demo1234' } : { email: '', password: '' };
   login() {
     console.log(this.loginRequest);
     this.authService.login(this.loginRequest).subscribe(

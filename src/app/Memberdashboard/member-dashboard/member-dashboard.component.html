@@ -1,1 +1,32 @@
-<p>member-dashboard works!</p>
+<header class="top">
+  <img src="assets/images/tounsikids-logo.svg" alt="TounsiKids" class="tk-logo" />
+  <div class="who">
+    <span>Bonjour {{ prenom }}</span>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="logout()"><i class="fa fa-power-off"></i> Déconnexion</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h4>Catalogue de jouets</h4>
+    <input class="form-control search" placeholder="Rechercher un jouet" [(ngModel)]="recherche" />
+  </div>
+
+  <p class="muted" *ngIf="!filtres.length">Aucun jouet trouvé.</p>
+  <div class="grid">
+    <article class="item" *ngFor="let p of filtres">
+      <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.name" loading="lazy" referrerpolicy="no-referrer" (error)="p.imageUrl = ''" />
+      <div *ngIf="!p.imageUrl" class="noimg"><i class="fa fa-gift"></i></div>
+      <div class="body">
+        <h5>{{ p.name }}</h5>
+        <p>{{ p.description }}</p>
+        <div class="foot">
+          <b>{{ p.price | number: '1.2-2' }} DT</b>
+          <span [class.out]="!p.stock">{{ p.stock ? p.stock + ' en stock' : 'Rupture' }}</span>
+        </div>
+        <a *ngIf="credits[p.imageUrl] as c" class="credit" [href]="c.page" target="_blank" rel="noopener"
+           title="Voir la photo sur Wikimedia Commons">Photo : {{ c.author }}, {{ c.license }} (Wikimedia Commons)</a>
+      </div>
+    </article>
+  </div>
+</main>

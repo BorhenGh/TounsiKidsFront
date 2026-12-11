@@ -1,0 +1,20 @@
+.page { padding: 24px 0; }
+/* the ElaAdmin left panel is fixed: 280px wide, 83px collapsed at <= 1024px */
+.page { margin-left: 280px; width: calc(100% - 280px); }
+@media (max-width: 1024px) { .page { margin-left: 83px; width: calc(100% - 83px); } }
+
+.dash-title { font-weight: 600; margin-bottom: 18px; }
+.dash-title small { margin-left: 8px; font-size: 14px; font-weight: 400; color: #888; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.stat i { font-size: 26px; color: #e91818; width: 32px; text-align: center; }
+.stat b { display: block; font-size: 22px; line-height: 1.1; }
+.stat span { font-size: 13px; color: #777; }
+.card-box { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.box-head h5 { margin: 0; font-weight: 600; }
+.thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+.badge { background: #e8f5e9; color: #2e7d32; padding: 3px 8px; border-radius: 999px; }
+.badge.low { background: #fdecea; color: #c0392b; }
+.muted { color: #888; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

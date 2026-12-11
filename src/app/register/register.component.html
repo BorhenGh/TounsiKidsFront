@@ -1,37 +1,39 @@
 <div class="register-container">
     <div class="register-wrapper">
-        <h2 class="register-heading">Register</h2>
+        <img src="assets/images/tounsikids-logo.svg" alt="TounsiKids" class="tk-logo" />
+        <p class="tk-tagline">Jouets pour enfants</p>
+        <h2 class="register-heading">Inscription</h2>
         <form id="register-form" (ngSubmit)="register()" class="register-form">
             <div class="form-group">
-                <input type="text"  [(ngModel)]="registerRequest.firstname" name="firstname" class="form-control" placeholder="First Name" required />
+                <input type="text"  [(ngModel)]="registerRequest.firstname" name="firstname" class="form-control" placeholder="Prénom" required />
             </div>
             <div class="form-group">
-                <input type="text" [(ngModel)]="registerRequest.lastname" name="lastname" class="form-control" placeholder="Last Name" required />
+                <input type="text" [(ngModel)]="registerRequest.lastname" name="lastname" class="form-control" placeholder="Nom" required />
             </div>
             <div class="form-group">
-                <input type="email" [(ngModel)]="registerRequest.email" name="email" class="form-control" placeholder="Email" required />
+                <input type="email" [(ngModel)]="registerRequest.email" name="email" class="form-control" placeholder="E-mail" required />
             </div>
             <div class="form-group">
-                <input type="password" [(ngModel)]="registerRequest.password" name="password" class="form-control" placeholder="Password" required />
+                <input type="password" [(ngModel)]="registerRequest.password" name="password" class="form-control" placeholder="Mot de passe" required />
             </div>
             <div class="form-group">
-                <input type="tel"  [(ngModel)]="registerRequest.phone"  name="phone" class="form-control" placeholder="Phone" required />
+                <input type="tel"  [(ngModel)]="registerRequest.phone"  name="phone" class="form-control" placeholder="Téléphone" required />
             </div>
             <div class="form-group">
-                <input type="text"  [(ngModel)]="registerRequest.location" name="location" class="form-control" placeholder="Location" required />
+                <input type="text"  [(ngModel)]="registerRequest.location" name="location" class="form-control" placeholder="Ville" required />
             </div>
             <div class="form-group">
                 <input type="file" name="profileImage" class="form-control-file" accept="image/*" (change)="onFileSelected($event)" />
             </div>
             <div class="form-group">
                 <select [(ngModel)]="registerRequest.role" name="role" class="form-control" required>
-                    <option value="" disabled selected>Select Role</option>
-                    <option value="ROLE_MEMBER">Member</option>
-                    <option value="ROLE_ADMIN">Admin</option>
+                    <option value="" disabled selected>Choisir un rôle</option>
+                    <option value="ROLE_MEMBER">Membre</option>
+                    <option value="ROLE_ADMIN">Administrateur</option>
                 </select>
             </div>
             <div class="form-group">
-                <button type="submit" class="submit-btn">Register</button>
+                <button type="submit" class="submit-btn">Créer mon compte</button>
             </div>
         </form>
     </div>

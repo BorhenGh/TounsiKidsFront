@@ -5,6 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { JwtModule } from '@auth0/angular-jwt';
 import { TokenInterceptorService } from './token-interceptor.service';
+import { DemoBackendInterceptor } from './demo/demo-backend.interceptor';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 import { LoginComponent } from './login/login/login.component';
@@ -53,7 +54,7 @@ import { NavbarComponent } from './admin/navbar/navbar.component';
     }), BrowserAnimationsModule
   ],
   
-  providers: [ {
+  providers: [ { provide: HTTP_INTERCEPTORS, useClass: DemoBackendInterceptor, multi: true }, {
     provide: HTTP_INTERCEPTORS,
     useClass: TokenInterceptorService,
     multi: true,

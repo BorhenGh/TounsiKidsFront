@@ -1,1 +1,32 @@
-<p>add-edit-produits works!</p>
+<h2 class="dlg-title">{{ data.editmo ? 'Modifier le jouet' : 'Nouveau jouet' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" class="dlg-form">
+  <label>Nom
+    <input class="form-control" formControlName="name" placeholder="Ex. : Puzzle en bois" />
+  </label>
+  <small class="err" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">Le nom est obligatoire.</small>
+
+  <label>Description
+    <textarea class="form-control" rows="3" formControlName="description"></textarea>
+  </label>
+
+  <div class="row2">
+    <label>Prix (DT)
+      <input class="form-control" type="number" step="0.1" min="0" formControlName="price" />
+    </label>
+    <label>Stock
+      <input class="form-control" type="number" min="0" formControlName="stock" />
+    </label>
+  </div>
+  <small class="err" *ngIf="(form.get('price')?.touched && form.get('price')?.invalid) || (form.get('stock')?.touched && form.get('stock')?.invalid)">Le prix et le stock doivent être positifs.</small>
+
+  <label>Image (URL)
+    <input class="form-control" formControlName="imageUrl" placeholder="https://…" />
+  </label>
+  <img *ngIf="form.value.imageUrl" [src]="form.value.imageUrl" alt="Aperçu" class="preview" />
+
+  <p class="err" *ngIf="error">{{ error }}</p>
+  <div class="actions">
+    <button type="button" class="btn btn-light" (click)="close()">Annuler</button>
+    <button type="submit" class="btn btn-danger" [disabled]="saving">{{ saving ? 'Enregistrement…' : 'Enregistrer' }}</button>
+  </div>
+</form>

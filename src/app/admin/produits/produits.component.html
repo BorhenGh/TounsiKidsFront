@@ -1,15 +1,12 @@
 <app-navbar></app-navbar>
 
-<mat-drawer-container>
-  <mat-drawer mode="side" [opened]="sideBarOpen"></mat-drawer>
-  <mat-drawer-content>
-    <div class="container-fluid page">
+<div class="container-fluid page">
       <br>
       <div class="container">
         <div class="row align-items-center">
           <div class="col-md-6">
             <div class="mb-3">
-              <h5 class="card-title"><span class="text-muted fw-normal ms-2"></span></h5>
+              <h5 class="card-title">Jouets <span class="text-muted fw-normal ms-2">({{ products?.length || 0 }})</span></h5>
             </div>
           </div>
           <div class="col-md-6">
@@ -34,13 +31,13 @@
                             <label class="form-check-label" for="contacusercheck"></label>
                           </div>
                         </th>
-                        <th scope="col">Nom Produit</th>
+                        <th scope="col">Jouet</th>
                         <th scope="col">Description</th>
-                        <th scope="col">ImageUrl</th>
-                        <th scope="col">Publish Date</th>
+                        <th scope="col">Image</th>
+                        <th scope="col">Ajouté le</th>
                         <th scope="col">Stock</th>
-                        <th scope="col">Price</th>
-                        <th scope="col" style="width: 200px;">Action</th>
+                        <th scope="col">Prix</th>
+                        <th scope="col" style="width: 200px;">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -55,22 +52,22 @@
                         <td>{{ dataitem.name }}</td>
                         <td>{{ dataitem.description }}</td>
                         <td>
-                            <img *ngIf="dataitem.imageUrl" [src]="dataitem.imageUrl" alt="Product Image" width="50" />
-                            <span *ngIf="!dataitem.imageUrl">No Image</span>
+                            <img *ngIf="dataitem.imageUrl" [src]="dataitem.imageUrl" [alt]="dataitem.name" (error)="dataitem.imageUrl = ''" class="thumb" loading="lazy" referrerpolicy="no-referrer" />
+                            <span *ngIf="!dataitem.imageUrl">—</span>
                           </td>
-                        <td>{{ dataitem.publishDate | date }}</td>
+                        <td>{{ dataitem.publishDate | date: 'dd/MM/yyyy' }}</td>
                         <td>{{ dataitem.stock }}</td>
-                        <td>{{ dataitem.price | currency }}</td>
+                        <td>{{ dataitem.price | number: '1.2-2' }} DT</td>
                         <td>
                           <ul class="list-inline mb-0">
                             <li class="list-inline-item">
-                              <a href="javascript:void(0);" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit" class="px-2 text-primary" (click)="update(dataitem.id)">
-                                <i class="bx bx-pencil font-size-18"></i>
+                              <a href="javascript:void(0);" data-bs-toggle="tooltip" data-bs-placement="top" title="Modifier" class="px-2 text-primary" (click)="update(dataitem.id)">
+                                <i class="fa fa-pencil"></i>
                               </a>
                             </li>
                             <li class="list-inline-item">
-                              <a href="javascript:void(0);" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete" class="px-2 text-danger" (click)="supprimer(dataitem.id)">
-                                <i class="bx bx-trash-alt font-size-18"></i>
+                              <a href="javascript:void(0);" data-bs-toggle="tooltip" data-bs-placement="top" title="Supprimer" class="px-2 text-danger" (click)="supprimer(dataitem.id)">
+                                <i class="fa fa-trash"></i>
                               </a>
                             </li>
                           </ul>
@@ -79,9 +76,15 @@
                     </tbody>
                   </table>
             </div>
+            <details class="credits" *ngIf="creditedProducts.length">
+              <summary>Photos : Wikimedia Commons (voir crédits)</summary>
+              <ul>
+                <li *ngFor="let p of creditedProducts">
+                  {{ p.name }} : <a [href]="credits[p.imageUrl].page" target="_blank" rel="noopener">{{ credits[p.imageUrl].author }}</a>, {{ credits[p.imageUrl].license }}
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
       </div>
     </div>
-  </mat-drawer-content>
-</mat-drawer-container>

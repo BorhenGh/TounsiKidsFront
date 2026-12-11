@@ -1,0 +1,7 @@
+.dlg-title { font-size: 20px; font-weight: 600; margin: 0 0 16px; }
+.dlg-form { display: flex; flex-direction: column; gap: 10px; }
+.dlg-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #444; margin: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.err { color: #c0392b; font-size: 12px; margin: 0; }
+.preview { max-height: 120px; max-width: 160px; object-fit: cover; border-radius: 8px; border: 1px solid #eee; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }

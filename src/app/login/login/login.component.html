@@ -1,6 +1,9 @@
 <div class="login-container">
     <div class="login-wrapper">
-        <h2 class="login-heading">Login</h2>
+        <img src="assets/images/tounsikids-logo.svg" alt="TounsiKids" class="tk-logo" />
+        <p class="tk-tagline">Jouets pour enfants</p>
+        <h2 class="login-heading">Connexion</h2>
+        <p *ngIf="demo" class="demo-hint" style="font-size:13px;opacity:.8">Démo : admin@tounsikids.tn (déjà rempli) ou membre@tounsikids.tn, mot de passe demo1234.</p>
         <form id="login-form" (ngSubmit)="login()" class="login-form">
             <div class="form-group">
                 <input 
@@ -8,7 +11,7 @@
                     name="email" 
                     class="form-control" 
                     [(ngModel)]="loginRequest.email" 
-                    placeholder="Email" 
+                    placeholder="E-mail" 
                     required 
                 />
             </div>
@@ -18,12 +21,12 @@
                     name="password" 
                     class="form-control" 
                     [(ngModel)]="loginRequest.password" 
-                    placeholder="Password" 
+                    placeholder="Mot de passe" 
                     required 
                 />
             </div>
             <div class="form-group">
-                <button type="submit" class="submit-btn">Login</button>
+                <button type="submit" class="submit-btn">Se connecter</button>
             </div>
         </form>
     </div>

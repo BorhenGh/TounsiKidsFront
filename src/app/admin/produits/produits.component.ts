@@ -8,6 +8,8 @@ import { JwtHelperService } from '@auth0/angular-jwt';
 import * as alertifyjs from 'alertifyjs';
 import { AddEditProduitsComponent } from './add-edit-produits/add-edit-produits.component';
 import { ProduitsService } from 'src/app/services/produits.service';
+import { PHOTO_CREDITS, PhotoCredit } from 'src/app/demo/photo-credits';
+import { environment } from 'src/environments/environment';
 @Component({
   selector: 'app-produits',
   templateUrl: './produits.component.html',
@@ -20,6 +22,9 @@ export class ProduitsComponent implements OnInit {
   sideBarOpen = true;
   products: Produits[] | undefined;
   editmode:boolean=false;
+  /** Demo build only: credits of the Wikimedia Commons photos, keyed by imageUrl. */
+  readonly credits: Record<string, PhotoCredit> = environment.demo ? PHOTO_CREDITS : {};
+  get creditedProducts(): Produits[] { return (this.products ?? []).filter((p) => this.credits[p.imageUrl]); }
   sideBarToggler() {
     this.sideBarOpen = !this.sideBarOpen;
   }
@@ -60,12 +65,12 @@ export class ProduitsComponent implements OnInit {
     this.dialog.open(AddEditProduitsComponent,{
          enterAnimationDuration:enteranimation,
          exitAnimationDuration:exitanimation,
-         width: '700px',
+         width: '560px',
+         maxWidth: '95vw',
          data:{
           id:id,
-           editmo:this.editmode,
-   
-         } })
+          editmo:this.editmode,
+         } }).afterClosed().subscribe((saved) => { if (saved) this.AllProduits(); })
    
         }
 
@@ -74,9 +79,9 @@ export class ProduitsComponent implements OnInit {
         supprimer(id:any){
     
 
-          alertifyjs.confirm("Supprimer L'offre'","Voulez vous supprimer l'offre ?",()=>{ this.produitservice.deleteProduits(id).subscribe(()=>{
-     
-           this.showSuccessMessage();
+          alertifyjs.confirm("Supprimer le jouet","Voulez-vous supprimer ce jouet ?",()=>{ this.produitservice.deleteProduits(id).subscribe({
+           next: () => { this.showSuccessMessage(); this.AllProduits(); },
+           error: () => this.showFailMessage(),
           })
         
           },function(){
@@ -90,7 +95,7 @@ export class ProduitsComponent implements OnInit {
           config.horizontalPosition = 'center'; // Set the horizontal position to center
           config.verticalPosition = 'top'; // Set the vertical position to top
         
-          this.snackBar.open('Delete succeeded!', 'Close', config);
+          this.snackBar.open('Jouet supprimé.', 'Fermer', config);
         }
         
         showFailMessage() {
@@ -100,7 +105,7 @@ export class ProduitsComponent implements OnInit {
           config.horizontalPosition = 'center'; // Set the horizontal position to center
           config.verticalPosition = 'top'; // Set the vertical position to top
         
-          this.snackBar.open('Delete failed!', 'Close', config);
+          this.snackBar.open('La suppression a échoué.', 'Fermer', config);
         }     
   
 
